@@ -161,6 +161,11 @@
   }
 ];
 
+function getPlaceholderCover(bookNumber) {
+  const svg = `<svg xmlns="http://w3.org" width="340" height="510" viewBox="0 0 340 510"><rect width="340" height="510" fill="#181b2e"/><rect x="16" y="16" width="308" height="478" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2"/><text x="170" y="245" fill="#f5f7fa" font-family="Georgia, serif" font-size="22" text-anchor="middle">Book ${bookNumber}</text><text x="170" y="278" fill="#7aa7ff" font-family="sans-serif" font-size="13" text-anchor="middle">Cover Preview</text></svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
 const bookListEl = document.getElementById("book-list");
 const searchInput = document.getElementById("book-search");
 
@@ -174,6 +179,7 @@ function renderBooks(items) {
     .map((book, index) => {
       const bgClass = `bg-${(index % 3) + 1}`;
       const directionClass = index % 2 === 1 ? "reverse" : "";
+      const fallbackSrc = getPlaceholderCover(index + 1);
 
       return `
         <section class="book-band ${bgClass} ${directionClass}">
@@ -183,8 +189,7 @@ function renderBooks(items) {
                 src="${book.cover}"
                 alt="Cover of ${book.title}"
                 class="book-cover"
-                loading="lazy"
-                onerror="this.src='https://placehold.co{index + 1}'"
+                onerror="this.onerror=null; this.src='${fallbackSrc}';"
               />
             </div>
             <div class="book-details">
