@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Author Name] — Contact</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="contact-page">
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">[Author Name]</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">About</a>
+        <a href="books.html">Books</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Contact & Substack Section -->
+  <main class="section contact-page-main">
+    <div class="container contact-inner">
+      <p class="eyebrow">Dispatches &amp; Inquiries</p>
+      <h1>Contact &amp; Substack</h1>
+      <p class="contact-desc">
+        Follow ongoing essays, research notes, and book updates on Substack, or reach out directly regarding speaking engagements, press, and academic inquiries.
+      </p>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <h2>Substack Publication</h2>
+          <p>Read long-form commentary on social studies and current affairs and subscribe for new releases.</p>
+          <a
+            href="https://substack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Visit Substack Profile ↗
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <h2>Direct Inquiries</h2>
+          <p>For media requests, lectures, course adoptions, or general correspondence.</p>
+          <a href="mailto:author@yourdomain.com" class="btn btn-secondary">
+            author@yourdomain.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> [Author Name]. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">About</a>
+        <a href="books.html">Books</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
