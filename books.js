@@ -177,6 +177,14 @@ function getPlaceholderCover(bookNumber) {
 const bookListEl = document.getElementById("book-list");
 const searchInput = document.getElementById("book-search");
 
+function formatParagraphs(text) {
+  return text
+    .trim()
+    .split(/\n\s*\n/)
+    .map((para) => `<p>${para.trim()}</p>`)
+    .join("");
+}
+
 function renderBooks(items) {
   if (!items.length) {
     bookListEl.innerHTML = `<div class="container empty-state">No books matched your search. Try another title or keyword.</div>`;
@@ -203,7 +211,7 @@ function renderBooks(items) {
             <div class="book-details">
               <div class="book-meta">Book ${index + 1}</div>
               <h2 class="book-title">${book.title}</h2>
-              <p class="book-description">${book.description}</p>
+              <div class="book-description">${formatParagraphs(book.description)}</div>
               <div class="book-actions">
                 <a
                   href="${book.amazonUrl}"
