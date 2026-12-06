@@ -453,6 +453,8 @@ h1, h2, h3 {
 .book-description {
   color: var(--text-secondary);
   font-size: 1rem;
+  line-height: 1.75;
+  white-space: pre-line;
   margin-bottom: 24px;
 }
 
