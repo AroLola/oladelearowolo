@@ -454,8 +454,15 @@ h1, h2, h3 {
   color: var(--text-secondary);
   font-size: 1rem;
   line-height: 1.75;
-  white-space: pre-line;
   margin-bottom: 24px;
+}
+
+.book-description p {
+  margin-bottom: 16px;
+}
+
+.book-description p:last-child {
+  margin-bottom: 0;
 }
 
 .empty-state {
