@@ -32,7 +32,7 @@
           <h1>Latest from Substack</h1>
         </div>
         <a
-          href="https://substack.com/@profarowolo/posts"
+          href="https://substack.com"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-secondary"
@@ -41,8 +41,28 @@
         </a>
       </div>
 
-      <div id="latest-substack-post" class="substack-featured-card" aria-live="polite">
-        <p class="substack-loading">Loading latest post from @profarowolo...</p>
+      <div class="substack-featured-card">
+        <div class="substack-post-content">
+          <div class="substack-meta">Oladele O. Arowolo (@profarowolo)</div>
+          <h2>Read Recent Dispatches &amp; Essays on Substack</h2>
+          <p>Explore commentary, research notes, and updates on social studies and current affairs on Prof. Arowolo's Substack profile.</p>
+
+          <!-- Official Substack Embed -->
+          <div class="substack-embed-wrapper">
+            <div class="substack-post-embed">
+              <p lang="en">Confluence of Three Revolutions by Oladele O. Arowolo</p>
+              <p>Global Population Dynamics, Green Transition, and Rapid Acceleration of Digital Transformation.</p>
+              <a data-post-link href="https://profarowolo.substack.com/p/confluence-of-three-revolutions">Read on Substack</a>
+            </div>
+            <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
+          </div>
+
+          <div class="substack-actions">
+            <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Browse Posts on Substack ↗
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -56,10 +76,6 @@
         <p>
           Have a question about one of the books, a media or speaking request, or an academic inquiry? Fill out the form and your message will be delivered directly to the author's inbox.
         </p>
-       <!-- <p class="direct-email-note">
-          Prefer your own email client? Write directly to
-          <a href="mailto:author@yourdomain.com">author@yourdomain.com</a>.
-        </p> -->
       </div>
 
       <form
@@ -104,74 +120,13 @@
         <a href="index.html">About</a>
         <a href="books.html">Books</a>
         <a href="contact.html">Contact</a>
-        <a href="https://substack.com/@profarowolo" target="_blank" rel="noopener noreferrer">Substack</a>
+        <a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
       </div>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Fetch Latest Substack Post via Subdomain RSS Feed
-    const SUBSTACK_PROFILE = "https://substack.com/@profarowolo";
-    const SUBSTACK_RSS = "https://substack.com";
-    const postContainer = document.getElementById("latest-substack-post");
-
-    async function loadLatestSubstackPost() {
-      try {
-        const apiUrl = `https://rss2json.com{encodeURIComponent(SUBSTACK_RSS)}`;
-        const response = await fetch(apiUrl);
-        const data = await response.json();
-
-        if (data.status === "ok" && data.items && data.items.length > 0) {
-          const latest = data.items[0];
-          const pubDate = new Date(latest.pubDate).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-          });
-
-          const tempDiv = document.createElement("div");
-          tempDiv.innerHTML = latest.description || "";
-          const plainText = (tempDiv.textContent || tempDiv.innerText || "").trim();
-          const excerpt = plainText.length > 320 ? plainText.slice(0, 320) + "..." : plainText;
-
-          postContainer.innerHTML = `
-            <div class="substack-post-content">
-              <div class="substack-meta">Latest Post &middot; ${pubDate}</div>
-              <h2>${latest.title}</h2>
-              <p>${excerpt}</p>
-              <div class="substack-actions">
-                <a href="${latest.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Read Full Post on Substack ↗
-                </a>
-              </div>
-            </div>
-          `;
-        } else {
-          renderSubstackFallback();
-        }
-      } catch (err) {
-        renderSubstackFallback();
-      }
-    }
-
-    function renderSubstackFallback() {
-      postContainer.innerHTML = `
-        <div class="substack-post-content">
-          <div class="substack-meta">Oladele O. Arowolo (@profarowolo)</div>
-          <h2>Read Recent Dispatches &amp; Essays on Substack</h2>
-          <p>Explore commentary, research notes, and updates on social studies and current affairs on Prof. Arowolo's Substack profile.</p>
-          <div class="substack-actions">
-            <a href="${SUBSTACK_PROFILE}/posts" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Browse Posts on Substack ↗
-            </a>
-          </div>
-        </div>
-      `;
-    }
-
-    loadLatestSubstackPost();
 
     // Handle Contact Form Submission via AJAX
     const contactForm = document.getElementById("contact-form");
