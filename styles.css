@@ -410,14 +410,14 @@ h1, h2, h3 {
 
 .book-band-grid {
   display: grid;
-  grid-template-columns: 210px 1fr;
-  gap: 44px;
-  align-items: center;
+  grid-template-columns: 350px 1fr;
+  gap: 52px;
+  align-items: start;
 }
 
 /* Even books: Cover on Right, Description on Left */
 .book-band.reverse .book-band-grid {
-  grid-template-columns: 1fr 210px;
+  grid-template-columns: 1fr 350px;
 }
 
 .book-band.reverse .book-cover-wrap {
@@ -679,6 +679,14 @@ body.contact-page {
   color: #fca5a5;
 }
 
+.substack-embed-wrapper {
+  margin: 24px 0 28px;
+}
+
+.substack-embed-wrapper iframe {
+  border-radius: var(--radius);
+}
+
 @media (max-width: 768px) {
   .contact-form-grid {
     grid-template-columns: 1fr;
@@ -689,11 +697,8 @@ body.contact-page {
   .contact-form-box {
     padding: 24px;
   }
-}
-.substack-embed-wrapper {
-  margin: 24px 0 28px;
-}
 
-.substack-embed-wrapper iframe {
-  border-radius: var(--radius);
+  .book-cover {
+    max-width: 300px;
+  }
 }
