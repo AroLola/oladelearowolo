@@ -690,3 +690,10 @@ body.contact-page {
     padding: 24px;
   }
 }
+.substack-embed-wrapper {
+  margin: 24px 0 28px;
+}
+
+.substack-embed-wrapper iframe {
+  border-radius: var(--radius);
+}
