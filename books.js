@@ -21,7 +21,7 @@ lived when death occurs here on earth and the endlessness of life in the afterli
 For that reason, the essence of human life is primarily to love the Lord our God with all our heart, soul, and mind; and secondarily to love our neighbor as ourselves. Everyone is expected to go through the stages of life’s progression (infancy, youth, adulthood, old age) and in that process choose the pathway to living and the afterlife. The choice to accept and follow Jesus is voluntary but should be made early enough to assure restoration and transformation, the one to reconcile us to God because of inherent iniquity, and the other to renew our lives in accordance with The principles of ‘new life’ in Jesus Christ – focus on the Kingdom of God; love for God and neighbor and obedience to the command of Jesus. He came to give people “abundant life”, including blessings, purpose, and fulfilment (see John 10:10). 
 
 Regarding the afterlife, Jesus emphasizes the gift of eternal life through faith in him, assuring that those who believe and live in Him will live forever. Mark 8:36: "For what shall it profit a man, if he shall gain the whole world, and lose his own soul?" This is the question posed by Jesus to all of us in the world, including Christians. In the final analysis, on the last day, God will require an account of every soul in judgment. For those who are found worthy, there is access to the Kingdom of Heaven; otherwise, the gate of Hell is open to those who did not live according to God’s will.`
-",
+,
     amazonUrl: "https://www.amazon.com/Life-Living-Afterlife-Today-Tomorrow/dp/B0HC7K77L1/ref=monarch_sidesheet_image"
   },
   {
