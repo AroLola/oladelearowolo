@@ -191,7 +191,7 @@ function renderBooks(items) {
               />
             </div>
             <div class="book-details">
-              <div class="book-meta">Book ${index + 1} &middot; ${book.year} &middot; ${book.category}</div>
+              <div class="book-meta">Book ${index + 1}</div>
               <h2 class="book-title">${book.title}</h2>
               <p class="book-description">${book.description}</p>
               <div class="book-actions">
@@ -218,9 +218,7 @@ if (searchInput) {
     const filtered = books.filter(
       (b) =>
         b.title.toLowerCase().includes(query) ||
-        b.description.toLowerCase().includes(query) ||
-        b.category.toLowerCase().includes(query) ||
-        b.year.includes(query)
+        b.description.toLowerCase().includes(query)
     );
     renderBooks(filtered);
   });
