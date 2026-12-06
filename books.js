@@ -1,11 +1,12 @@
  const books = [
   {
-    title: "Book Title 1",
-    year: "2026",
-    category: "Social Studies",
-    cover: "images/book-1.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 1.",
-    amazonUrl: "https://amazon.com"
+    title: " Human Rights in Life and Death: Basic Considerations for Development Planning",
+    //year: "2026", 
+    //category: "Social Studies",
+    cover: "images/10.jpg",
+    description: "This book is about Africa in an attempt to contribute to the ongoing dialogue on the development of the continent. My perspectives and experience since my 1986 inaugural lecture qualify for a larger, or so to speak, continental picture of development challenges in the poorest continent in the world. Over twenty years after that “sermon” on the ivory tower, I have had the opportunity and privilege of applying theoretical knowledge of demography and population studies to real-life situations in dozens of countries across Africa and the Middle East. Under the ILO, and later UNFPA, and through consultancy services with related agencies from 1998 to 2009, I have executed programs of population policy formulation and action plans for policy implementation; facilitated the integration of population issues into development policies and plans at all levels; supported futures research for the formulation of long-term development planning; developed modules for capacity building for integrated population and development planning; supported processes aimed at facilitating the achievement of the objectives of the International Conference on Population and Development (ICPD) Programme of Action (PoA) and the Millenium Development Goals (MDGs) at national and continental levels; and above all contributed to training and research efforts on population and development at national, regional, and continental levels.
+",
+    amazonUrl: "https://www.amazon.com/Human-Rights-Life-Death-Considerations-ebook/dp/B079K741CZ/ref=sr_1_1?crid=1BKCYITDKFJ4A&dib=eyJ2IjoiMSJ9.R7W3nWb44TtPJ8iwhGcyzM8ZmoCockKMCijXymtZvkEVBfAJf0akWtKdpwfPkRNCJBhsn7GSOODWLv4IywUj_z3R4Rak4wg8Ad1aoHvGfMfdibsCaKxnIuJK-V61YNImsAitjqlM1xoPASNR07KxFv43Jd7qnZIq_JJ---PRFjXVBBIQptU8UaupS70tIoHF2InGAIEelOF2Rr-GObti3j7FfVyYIcrb32fX1qEtgiY.SStk9z6jskaOc9xCj1e0r1srykvDy_GEQtLy-1QeKwg&dib_tag=se&keywords=human+rights+oladele&qid=1776804349&sprefix=human+rights+oladele%2Caps%2C211&sr=8-1"
   },
   {
     title: "Book Title 2",
