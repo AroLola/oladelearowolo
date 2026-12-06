@@ -159,12 +159,40 @@ h1, h2, h3 {
   align-items: center;
 }
 
+/* Logo Wrappers with Soft Blue Gradient Glow */
+.banner-logo-wrap,
+.bio-logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.32) 0%,
+    rgba(30, 64, 175, 0.14) 48%,
+    rgba(2, 4, 20, 0) 74%
+  );
+}
+
+.banner-logo-wrap {
+  justify-content: flex-start;
+}
+
+.bio-logo-wrap {
+  justify-content: flex-end;
+}
+
 .logo-large {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 380px;
   height: auto;
   display: block;
   border-radius: var(--radius);
+  box-shadow: 0 0 36px rgba(59, 130, 246, 0.25);
 }
 
 .banner-text-right {
@@ -224,11 +252,14 @@ h1, h2, h3 {
 }
 
 .logo-small {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 220px;
   height: auto;
   display: block;
   border-radius: var(--radius);
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.22);
 }
 
 /* ABOUT PAGE — Section 3: Curriculum Vitae */
