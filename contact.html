@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[Author Name] — Contact</title>
+  <title>Sinusoidal Echo — Contact</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
@@ -11,10 +11,10 @@
 </head>
 <body class="contact-page">
 
-  <!-- Navigation -->
+  <!-- Navigation: About First -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">[Author Name]</a>
+      <a href="index.html" class="brand">Sinusoidal Echo</a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">About</a>
         <a href="books.html">Books</a>
@@ -23,55 +23,190 @@
     </div>
   </header>
 
-  <!-- Main Contact & Substack Section -->
-  <main class="section contact-page-main">
-    <div class="container contact-inner">
-      <p class="eyebrow">Dispatches &amp; Inquiries</p>
-      <h1>Contact &amp; Substack</h1>
-      <p class="contact-desc">
-        Follow ongoing essays, research notes, and book updates on Substack, or reach out directly regarding speaking engagements, press, and academic inquiries.
-      </p>
-
-      <div class="contact-cards">
-        <div class="contact-card">
-          <h2>Substack Publication</h2>
-          <p>Read long-form commentary on social studies and current affairs and subscribe for new releases.</p>
-          <a
-            href="https://substack.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            Visit Substack Profile ↗
-          </a>
+  <!-- Section 1: Latest Substack Post -->
+  <section class="section substack-section">
+    <div class="container">
+      <div class="substack-header">
+        <div>
+          <p class="eyebrow">Substack Dispatches</p>
+          <h1>Latest from Substack</h1>
         </div>
+        <a
+          href="https://substack.com/@profarowolo/posts"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          View Full Substack Archive ↗
+        </a>
+      </div>
 
-        <div class="contact-card">
-          <h2>Direct Inquiries</h2>
-          <p>For media requests, lectures, course adoptions, or general correspondence.</p>
-          <a href="mailto:author@yourdomain.com" class="btn btn-secondary">
-            author@yourdomain.com
-          </a>
-        </div>
+      <div id="latest-substack-post" class="substack-featured-card" aria-live="polite">
+        <p class="substack-loading">Loading latest post...</p>
       </div>
     </div>
-  </main>
+  </section>
+
+  <!-- Section 2: Direct Inbox Contact Form -->
+  <section class="section contact-form-section">
+    <div class="container contact-form-grid">
+      <div class="contact-form-intro">
+        <p class="eyebrow">Direct Correspondence</p>
+        <h2>Send a Message</h2>
+        <p>
+          Have a question about one of the books, a media or speaking request, or an academic inquiry? Fill out the form and your message will be delivered directly to the author's inbox.
+        </p>
+        <p class="direct-email-note">
+          Prefer your own email client? Write directly to
+          <a href="mailto:otojoseph@gmail.com">otojoseph@gmail.com</a>.
+        </p>
+      </div>
+
+      <form
+        id="contact-form"
+        class="contact-form-box"
+        action="https://formspree.io"
+        method="POST"
+      >
+        <div class="form-row">
+          <label for="sender-name">Your Name</label>
+          <input type="text" id="sender-name" name="name" required placeholder="Jane Doe" />
+        </div>
+
+        <div class="form-row">
+          <label for="sender-email">Email Address</label>
+          <input type="email" id="sender-email" name="email" required placeholder="jane@example.com" />
+        </div>
+
+        <div class="form-row">
+          <label for="message-subject">Subject</label>
+          <input type="text" id="message-subject" name="subject" required placeholder="Speaking inquiry, book question, press..." />
+        </div>
+
+        <div class="form-row">
+          <label for="message-body">Message</label>
+          <textarea id="message-body" name="message" rows="5" required placeholder="Write your message here..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+          Send Message
+        </button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> [Author Name]. All rights reserved.</p>
+      <p>&copy; <span id="year"></span> Oladele Arowolo, Ph.D. All rights reserved.</p>
       <div class="footer-links">
         <a href="index.html">About</a>
         <a href="books.html">Books</a>
         <a href="contact.html">Contact</a>
-        <a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+        <a href="https://substack.com/@profarowolo" target="_blank" rel="noopener noreferrer">Substack</a>
       </div>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 1. Fetch Latest Substack Post via Public RSS Feed
+    const SUBSTACK_URL = "https://substack.com";
+    const postContainer = document.getElementById("latest-substack-post");
+
+    async function loadLatestSubstackPost() {
+      try {
+        const rssUrl = encodeURIComponent(`${SUBSTACK_URL}/feed`);
+        const response = await fetch(`https://rss2json.com{rssUrl}`);
+        const data = await response.json();
+
+        if (data.status === "ok" && data.items && data.items.length > 0) {
+          const latest = data.items[0];
+          const pubDate = new Date(latest.pubDate).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          });
+
+          // Strip HTML tags from RSS description for a clean excerpt
+          const tempDiv = document.createElement("div");
+          tempDiv.innerHTML = latest.description || "";
+          const plainText = (tempDiv.textContent || tempDiv.innerText || "").trim();
+          const excerpt = plainText.length > 260 ? plainText.slice(0, 260) + "..." : plainText;
+
+          postContainer.innerHTML = `
+            <div class="substack-post-content">
+              <div class="substack-meta">Latest Issue &middot; ${pubDate}</div>
+              <h2>${latest.title}</h2>
+              <p>${excerpt}</p>
+              <div class="substack-actions">
+                <a href="${latest.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Read Full Post on Substack ↗
+                </a>
+              </div>
+            </div>
+          `;
+        } else {
+          renderSubstackFallback();
+        }
+      } catch (err) {
+        renderSubstackFallback();
+      }
+    }
+
+    function renderSubstackFallback() {
+      postContainer.innerHTML = `
+        <div class="substack-post-content">
+          <div class="substack-meta">Featured Publication</div>
+          <h2>Read the Author's Latest Essays on Substack</h2>
+          <p>Explore recent commentary, research notes, and updates on social studies and current affairs directly on Substack.</p>
+          <div class="substack-actions">
+            <a href="${SUBSTACK_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open Substack Profile ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    loadLatestSubstackPost();
+
+    // 2. Handle Contact Form Submission via AJAX (stays on page with confirmation)
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      formStatus.textContent = "";
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          formStatus.textContent = "Thank you — your message has been sent to the author.";
+          formStatus.className = "form-status success";
+          contactForm.reset();
+        } else {
+          formStatus.textContent = "Something went wrong. Please verify the Formspree endpoint or email directly.";
+          formStatus.className = "form-status error";
+        }
+      } catch (error) {
+        formStatus.textContent = "Network error. Please try again or use the direct email link.";
+        formStatus.className = "form-status error";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
   </script>
 </body>
 </html>
