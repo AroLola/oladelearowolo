@@ -1,64 +1,227 @@
- <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[Author Name] — E-Bookshelf</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body class="books-page">
+ const books = [
+  {
+    title: "Book Title 1",
+    year: "2026",
+    category: "Social Studies",
+    cover: "images/book-1.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 1.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 2",
+    year: "2025",
+    category: "Current Affairs",
+    cover: "images/book-2.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 2.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 3",
+    year: "2025",
+    category: "Political Economy",
+    cover: "images/book-3.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 3.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 4",
+    year: "2024",
+    category: "Public Policy",
+    cover: "images/book-4.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 4.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 5",
+    year: "2024",
+    category: "Social Studies",
+    cover: "images/book-5.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 5.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 6",
+    year: "2023",
+    category: "Current Affairs",
+    cover: "images/book-6.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 6.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 7",
+    year: "2023",
+    category: "Governance",
+    cover: "images/book-7.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 7.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 8",
+    year: "2022",
+    category: "Institutional History",
+    cover: "images/book-8.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 8.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 9",
+    year: "2022",
+    category: "Comparative Politics",
+    cover: "images/book-9.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 9.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 10",
+    year: "2021",
+    category: "Essays",
+    cover: "images/book-10.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 10.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 11",
+    year: "2021",
+    category: "Political Economy",
+    cover: "images/book-11.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 11.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 12",
+    year: "2020",
+    category: "Public Policy",
+    cover: "images/book-12.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 12.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 13",
+    year: "2020",
+    category: "Current Affairs",
+    cover: "images/book-13.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 13.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 14",
+    year: "2019",
+    category: "Governance",
+    cover: "images/book-14.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 14.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 15",
+    year: "2019",
+    category: "Social Studies",
+    cover: "images/book-15.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 15.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 16",
+    year: "2018",
+    category: "Comparative Politics",
+    cover: "images/book-16.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 16.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 17",
+    year: "2018",
+    category: "Political Economy",
+    cover: "images/book-17.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 17.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 18",
+    year: "2017",
+    category: "Essays",
+    cover: "images/book-18.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 18.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 19",
+    year: "2017",
+    category: "Public Policy",
+    cover: "images/book-19.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 19.",
+    amazonUrl: "https://amazon.com"
+  },
+  {
+    title: "Book Title 20",
+    year: "2016",
+    category: "Current Affairs",
+    cover: "images/book-20.jpg",
+    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 20.",
+    amazonUrl: "https://amazon.com"
+  }
+];
 
-  <!-- Navigation: About First -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">[Author Name]</a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">About</a>
-        <a href="books.html" class="active">Books</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+const bookListEl = document.getElementById("book-list");
+const searchInput = document.getElementById("book-search");
 
-  <!-- Books Page Header -->
-  <section class="books-hero">
-    <div class="container books-hero-inner">
-      <div>
-        <p class="eyebrow">E-Bookshelf</p>
-        <h1>Published Works</h1>
-        <p class="section-desc">Explore all 20 books below. Each title links directly to Amazon for print and digital editions.</p>
-      </div>
-      <div class="filter-bar">
-        <input
-          type="search"
-          id="book-search"
-          placeholder="Filter by title, year, or keyword..."
-          aria-label="Filter books"
-        />
-      </div>
-    </div>
-  </section>
+function renderBooks(items) {
+  if (!items.length) {
+    bookListEl.innerHTML = `<div class="container empty-state">No books matched your search. Try another title or keyword.</div>`;
+    return;
+  }
 
-  <!-- Alternating 20-Book Sections -->
-  <main id="book-list" class="alternating-book-list" aria-live="polite">
-    <!-- Rendered dynamically by books.js -->
-  </main>
+  bookListEl.innerHTML = items
+    .map((book, index) => {
+      const bgClass = `bg-${(index % 3) + 1}`;
+      const directionClass = index % 2 === 1 ? "reverse" : "";
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> [Author Name]. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="index.html">About</a>
-        <a href="books.html">Books</a>
-        <a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
-      </div>
-    </div>
-  </footer>
+      return `
+        <section class="book-band ${bgClass} ${directionClass}">
+          <div class="container book-band-grid">
+            <div class="book-cover-wrap">
+              <img
+                src="${book.cover}"
+                alt="Cover of ${book.title}"
+                class="book-cover"
+                loading="lazy"
+                onerror="this.src='https://placehold.co{index + 1}'"
+              />
+            </div>
+            <div class="book-details">
+              <div class="book-meta">Book ${index + 1} &middot; ${book.year} &middot; ${book.category}</div>
+              <h2 class="book-title">${book.title}</h2>
+              <p class="book-description">${book.description}</p>
+              <div class="book-actions">
+                <a
+                  href="${book.amazonUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  Buy on Amazon ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    })
+    .join("");
+}
 
-  <script src="books.js"></script>
-</body>
-</html>
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    const filtered = books.filter(
+      (b) =>
+        b.title.toLowerCase().includes(query) ||
+        b.description.toLowerCase().includes(query) ||
+        b.category.toLowerCase().includes(query) ||
+        b.year.includes(query)
+    );
+    renderBooks(filtered);
+  });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderBooks(books);
