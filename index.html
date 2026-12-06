@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Author Name] — Books & Research</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">[Author Name]</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#books">Books</a>
+        <a href="#about">About &amp; CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Selected Bibliography &amp; Publications</p>
+      <h1>[Author Name]</h1>
+      <p class="hero-subtitle">
+        Exploring [core subjects, e.g., political economy, governance, and institutional history] across twenty published works.
+      </p>
+      <div class="hero-actions">
+        <a href="#books" class="btn btn-primary">Explore the Catalog</a>
+        <a href="#about" class="btn btn-secondary">Author Bio &amp; CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Catalog Section -->
+  <main id="books" class="section catalog-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Published Works</h2>
+          <p class="section-desc">Browse all 20 titles below. Each edition links directly to Amazon for print and digital purchase.</p>
+        </div>
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="book-search"
+            placeholder="Filter by title, year, or keyword..."
+            aria-label="Filter books"
+          />
+        </div>
+      </div>
+
+      <div id="book-list" class="book-list" aria-live="polite">
+        <!-- Books are dynamically rendered from books.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- About & Resume PDF Section -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-bio">
+          <p class="eyebrow">Biography</p>
+          <h2>About the Author</h2>
+          <p>
+            [Author Name] is an author, researcher, and commentator specializing in [field/discipline]. Over the past [number] years, their work has examined [key themes, historical cases, or policy questions].
+          </p>
+          <p>
+            Their twenty books bridge rigorous academic scholarship and accessible public inquiry, offering readers structured frameworks for understanding contemporary institutions.
+          </p>
+          <div class="resume-actions">
+            <a href="resume.pdf" download class="btn btn-primary">Download Curriculum Vitae (PDF)</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open in New Tab</a>
+          </div>
+        </div>
+
+        <div class="resume-viewer-wrapper">
+          <div class="resume-toolbar">
+            <span>Curriculum Vitae — Preview</span>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Full Screen ↗</a>
+          </div>
+          <object
+            data="resume.pdf#view=FitH"
+            type="application/pdf"
+            class="pdf-frame"
+            aria-label="Author Resume PDF"
+          >
+            <div class="pdf-fallback">
+              <p>Inline PDF preview is unavailable on this browser.</p>
+              <a href="resume.pdf" class="btn btn-primary" download>Download Resume PDF</a>
+            </div>
+          </object>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Substack Section -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact-inner">
+      <p class="eyebrow">Dispatches &amp; Inquiries</p>
+      <h2>Stay Connected</h2>
+      <p class="contact-desc">
+        Read ongoing essays, research notes, and book updates on Substack, or reach out directly regarding speaking engagements, press, and academic inquiries.
+      </p>
+      <div class="contact-links">
+        <a
+          href="https://substack.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Read &amp; Subscribe on Substack ↗
+        </a>
+        <a href="mailto:author@yourdomain.com" class="btn btn-secondary">
+          author@yourdomain.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> [Author Name]. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#books">Books</a>
+        <a href="#about">CV</a>
+        <a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="books.js"></script>
+</body>
+</html>
