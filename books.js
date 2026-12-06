@@ -24,12 +24,14 @@ Overall, in terms of progress made, at the mid-way point on our way to 2030, “
     amazonUrl: "https://www.amazon.com/Three-Decades-Programming-Global-Development-ebook/dp/B0HTK838XF?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.0b61sXNqfCFsEzPsGUGDSgDaSMoIcvbYLe6SeD9cqbHzlIMrpO5tWc100DhIw85zpZ-qy5_csxa3bCbrrqTW3Xzd0NHaXVNpM2zjsTvPo85o21uH84cGe7byc4JOxyeOYfBR-f5GWyQjcGZ2typOXYNQycr11wI4X26qnGDmeAWfAYzUjej1sj6T8NxUSQyl.PxbuhbIMrkzXoDUsGSU6GqVL7hszH5qg-CFAXeQw1pI&dib_tag=AUTHOR"
   },
   {
-    title: "Book Title 3",
-    year: "2025",
-    category: "Political Economy",
-    cover: "images/book-3.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 3.",
-    amazonUrl: "https://amazon.com"
+    title: "Life, Living, and the Afterlife",
+    //year: "2025",
+    //category: "Political Economy",
+    cover: "images/5.jpg",
+    description: `This book is all about human life in its physical and spiritual dimensions - the inception of life; advance preparations for life to be lived; the vicissitudes of life being lived; the end of life being
+lived when death occurs here on earth and the endlessness of life in the afterlife. The main purpose is to enable the reader to pose and answer the existential question: Why am I in existence? Or What is the purpose of life? God Almighty, Father of our Lord Jesus Christ, is the giver of life – human body, spirit and soul – and He reserves the right to take life away any time. Therefore, any issue about life, living and the afterlife must be with reference to God. In terms of purpose, the answer to the existential question must derive from the Creator whose eternal purpose for mankind is to live according to His will. For that reason, the essence of human life is primarily to love the Lord our God with all our heart, soul, and mind; and secondarily to love our neighbor as ourselves. Everyone is expected to go through the stages of life’s progression (infancy, youth, adulthood, old age) and in that process choose the pathway to living and the afterlife. The choice to accept and follow Jesus is voluntary but should be made early enough to assure restoration and transformation, the one to reconcile us to God because of inherent iniquity, and the other to renew our lives in accordance with The principles of ‘new life’ in Jesus Christ – focus on the Kingdom of God; love for God and neighbor and obedience to the command of Jesus. He came to give people “abundant life”, including blessings, purpose, and fulfilment (see John 10:10). Regarding the afterlife, Jesus emphasizes the gift of eternal life through faith in him, assuring that those who believe and live in Him will live forever. Mark 8:36: "For what shall it profit a man, if he shall gain the whole world, and lose his own soul?" This is the question posed by Jesus to all of us in the world, including Christians. In the final analysis, on the last day, God will require an account of every soul in judgment. For those who are found worthy, there is access to the Kingdom of Heaven; otherwise, the gate of Hell is open to those who did not live according to God’s will.`
+",
+    amazonUrl: "https://www.amazon.com/Life-Living-Afterlife-Today-Tomorrow/dp/B0HC7K77L1/ref=monarch_sidesheet_image"
   },
   {
     title: "Book Title 4",
