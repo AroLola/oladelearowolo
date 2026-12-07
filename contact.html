@@ -111,10 +111,10 @@
         </p>
       </div>
 
-            <form
+                <form
         id="contact-form"
         class="contact-form-box"
-        action=" https://docs.google.com/forms/d/e/1FAIpQLScghXP3NnqCDt-h7iyqqYyTyp6F-E9lWykBDokPiIEWmgs4Vw/formResponseusp=pp_url&entry.1284323849=NAME&entry.1459159304=EMAIL&entry.2003552076=SUBJECT&entry.680129631=MESSAGE"
+        action="https://docs.google.com/forms/d/e/1FAIpQLScghXP3NnqCDt-h7iyqqYyTyp6F-E9lWykBDokPiIEWmgs4Vw/formResponse"
         method="POST"
       >
         <div class="form-row">
@@ -142,6 +142,7 @@
         </button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
+
 
     </div>
   </section>
@@ -172,11 +173,16 @@
       submitBtn.textContent = "Sending...";
       formStatus.textContent = "";
 
+      const urlEncodedData = new URLSearchParams(new FormData(contactForm));
+
       try {
         await fetch(contactForm.action, {
           method: "POST",
           mode: "no-cors",
-          body: new FormData(contactForm)
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: urlEncodedData.toString()
         });
 
         formStatus.textContent = "Thank you — your message has been sent to the author.";
@@ -191,6 +197,7 @@
       }
     });
   </script>
+
 
 </body>
 </html>
