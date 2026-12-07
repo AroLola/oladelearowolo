@@ -23,11 +23,14 @@
     </div>
   </header>
 
-   <!-- Contact Page Hero Banner (Matches Books Page) -->
+   <!-- Contact Page Hero Banner -->
   <section class="books-hero">
-    <div class="container books-hero-inner">
-      <!-- r1c1: Logo on Left with Gradient Blue Background -->
-      <div class="books-hero-left">
+    <div
+      class="container"
+      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px;"
+    >
+      <!-- Left: Logo with Gradient Blue Background (Locked Vertically Centered) -->
+      <div style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
         <div
           class="logo-gradient-box"
           style="background: linear-gradient(135deg, #1d4ed8 0%, #1d4ed8 50%, #0f172a 100%); padding: 12px; border-radius: 12px; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35); border: 1px solid rgba(147, 197, 253, 0.3); display: inline-flex; align-items: center; justify-content: center;"
@@ -41,15 +44,17 @@
         </div>
       </div>
 
-          <!-- r1c2: Heading & Intro on Right (Right-Aligned) -->
-      <div class="books-hero-right" style="text-align: right;">
+      <!-- Right: Heading & Wrapped Intro Text -->
+      <div style="flex: 1 1 320px; max-width: 580px; margin-left: auto; text-align: right;">
         <p class="eyebrow">Dispatches &amp; Inquiries</p>
         <h1>Stay Connected!</h1>
-        <p class="section-desc">Read Prof. Arowolo's latest essays on Substack or send a direct message regarding speaking engagements, press, and academic inquiries.</p>
+        <p class="section-desc" style="margin-top: 8px; line-height: 1.65;">
+          Read Prof. Arowolo's latest essays on Substack or send a direct message regarding speaking engagements, press, and academic inquiries.
+        </p>
       </div>
-
     </div>
   </section>
+
 
   <!-- Section 2: Latest Substack Post -->
   <section class="section substack-section">
