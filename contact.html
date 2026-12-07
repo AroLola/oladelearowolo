@@ -111,30 +111,30 @@
         </p>
       </div>
 
-      <form
+            <form
         id="contact-form"
         class="contact-form-box"
-        action="https://formspree.io"
+        action=" https://docs.google.com/forms/d/e/1FAIpQLScghXP3NnqCDt-h7iyqqYyTyp6F-E9lWykBDokPiIEWmgs4Vw/formResponseusp=pp_url&entry.1284323849=NAME&entry.1459159304=EMAIL&entry.2003552076=SUBJECT&entry.680129631=MESSAGE"
         method="POST"
       >
         <div class="form-row">
           <label for="sender-name">Your Name</label>
-          <input type="text" id="sender-name" name="name" required placeholder="Jane Doe" />
+          <input type="text" id="sender-name" name="entry.1284323849" required placeholder="Jane Doe" />
         </div>
 
         <div class="form-row">
           <label for="sender-email">Email Address</label>
-          <input type="email" id="sender-email" name="email" required placeholder="jane@example.com" />
+          <input type="email" id="sender-email" name="entry.1459159304" required placeholder="jane@example.com" />
         </div>
 
         <div class="form-row">
           <label for="message-subject">Subject</label>
-          <input type="text" id="message-subject" name="subject" required placeholder="Speaking inquiry, book question, press..." />
+          <input type="text" id="message-subject" name="entry.2003552076" required placeholder="Speaking inquiry, book question, press..." />
         </div>
 
         <div class="form-row">
           <label for="message-body">Message</label>
-          <textarea id="message-body" name="message" rows="8" required placeholder="Write your message here..."></textarea>
+          <textarea id="message-body" name="entry.680129631" rows="8" required placeholder="Write your message here..."></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
@@ -142,6 +142,7 @@
         </button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
+
     </div>
   </section>
 
@@ -158,10 +159,9 @@
     </div>
   </footer>
 
-  <script>
+   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Handle Contact Form Submission via AJAX
     const contactForm = document.getElementById("contact-form");
     const formStatus = document.getElementById("form-status");
     const submitBtn = document.getElementById("submit-btn");
@@ -173,22 +173,17 @@
       formStatus.textContent = "";
 
       try {
-        const response = await fetch(contactForm.action, {
+        await fetch(contactForm.action, {
           method: "POST",
-          body: new FormData(contactForm),
-          headers: { Accept: "application/json" }
+          mode: "no-cors",
+          body: new FormData(contactForm)
         });
 
-        if (response.ok) {
-          formStatus.textContent = "Thank you — your message has been sent to the author.";
-          formStatus.className = "form-status success";
-          contactForm.reset();
-        } else {
-          formStatus.textContent = "Please add your Formspree form ID in contact.html or use the direct email link.";
-          formStatus.className = "form-status error";
-        }
+        formStatus.textContent = "Thank you — your message has been sent to the author.";
+        formStatus.className = "form-status success";
+        contactForm.reset();
       } catch (error) {
-        formStatus.textContent = "Network error. Please try again or use the direct email link.";
+        formStatus.textContent = "Network error. Please try again.";
         formStatus.className = "form-status error";
       } finally {
         submitBtn.disabled = false;
@@ -196,5 +191,6 @@
       }
     });
   </script>
+
 </body>
 </html>
