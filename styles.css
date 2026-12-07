@@ -1,4 +1,4 @@
- :root {
+:root {
   --bg-about: #020414;
   --bg-books: #010524;
   --band-1: #1f1f24;
@@ -9,11 +9,24 @@
   --accent: #3b82f6;
   --accent-hover: #2563eb;
   --border: rgba(255, 255, 255, 0.12);
-  --serif: 'Newsreader', Georgia, serif;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --heading-font: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --radius: 6px;
   --max-width: 1080px;
 }
+
+h1,
+h2,
+h3,
+.brand,
+.book-title {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+
 
 * {
   box-sizing: border-box;
