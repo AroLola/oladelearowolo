@@ -778,5 +778,14 @@ body.contact-page {
     justify-content: flex-start;
   }
 }
+.contact-page .books-hero-right {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .contact-page .books-hero-right {
+    text-align: left;
+  }
+}
 
 }
