@@ -24,36 +24,34 @@
   </header>
 
   <!-- Books Page Header -->
-  
   <section class="books-hero">
     <div class="container books-hero-inner">
-      <div class="books-hero-title-group">
-        <div class="books-title-row">
-          <div>
-            <p class="eyebrow">E-Bookshelf</p>
-            <h1>Published Works</h1>
-          </div>
-                    <img
-            src="images/logosmall.jpg"
-            alt="Oladele O. Arowolo Logo"
-            class="books-hero-logo"
-            style="height: 54px; width: auto;"
-          />
-
-        </div>
+      <!-- r1c1: Text & Filter -->
+      <div class="books-hero-left">
+        <p class="eyebrow">E-Bookshelf</p>
+        <h1>Published Works</h1>
         <p class="section-desc">Explore all of Prof. Arowolo's books below. Each title links directly to Amazon for print and digital editions.</p>
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="book-search"
+            placeholder="Filter by title or keyword..."
+            aria-label="Filter books"
+          />
+        </div>
       </div>
 
-      <div class="filter-bar">
-        <input
-          type="search"
-          id="book-search"
-          placeholder="Filter by title or keyword..."
-          aria-label="Filter books"
+      <!-- r1c2: Centered Logo -->
+      <div class="books-hero-right">
+        <img
+          src="images/logosmall.jpg"
+          alt="Oladele O. Arowolo Logo"
+          class="books-hero-logo"
         />
       </div>
     </div>
   </section>
+
 
   <!-- Alternating 20-Book Sections -->
   <main id="book-list" class="alternating-book-list" aria-live="polite">
