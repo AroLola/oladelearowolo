@@ -154,63 +154,7 @@ In response to the intersection of AI, education, and emotions, the book shows t
     title: "Charitable Giving in a World Facing MAny Distresses",
     cover: "images/11.jpg",
     description: `Coming Soon`,
-    amazonUrl: "https://amazon.com"
-  },
-  {
-    title: "Book Title 14",
-    year: "2019",
-    category: "Governance",
-    cover: "images/book-14.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 14.",
-    amazonUrl: "https://amazon.com"
-  },
-  {
-    title: "Book Title 15",
-    year: "2019",
-    category: "Social Studies",
-    cover: "images/book-15.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 15.",
-    amazonUrl: "https://amazon.com"
-  },
-  {
-    title: "Book Title 16",
-    year: "2018",
-    category: "Comparative Politics",
-    cover: "images/book-16.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 16.",
-    amazonUrl: "https://amazon.com"
-  },
-  {
-    title: "Book Title 17",
-    year: "2018",
-    category: "Political Economy",
-    cover: "images/book-17.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 17.",
-    amazonUrl: "https://amazon.com"
-  },
-  {
-    title: "Book Title 18",
-    year: "2017",
-    category: "Essays",
-    cover: "images/book-18.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 18.",
-    amazonUrl: "https://amazon.com"
-  },
-  {
-    title: "Book Title 19",
-    year: "2017",
-    category: "Public Policy",
-    cover: "images/book-19.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 19.",
-    amazonUrl: "https://amazon.com"
-  },
-  {
-    title: "Book Title 20",
-    year: "2016",
-    category: "Current Affairs",
-    cover: "images/book-20.jpg",
-    description: "A concise two-to-four sentence summary describing the central argument, scope, and key findings of Book 20.",
-    amazonUrl: "https://amazon.com"
+    //amazonUrl: "https://amazon.com"
   }
 ];
 
