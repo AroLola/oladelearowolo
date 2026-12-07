@@ -180,12 +180,12 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
   padding: 28px;
-  border-radius: 50%;
+  border-radius: 8px; /* Use 0px for sharp 90-degree corners, or 8px for slightly softened square corners */
   background: radial-gradient(
-    circle,
+    closest-side,
     rgba(59, 130, 246, 0.32) 0%,
-    rgba(30, 64, 175, 0.14) 48%,
-    rgba(2, 4, 20, 0) 74%
+    rgba(30, 64, 175, 0.14) 55%,
+    rgba(2, 4, 20, 0) 100%
   );
 }
 
