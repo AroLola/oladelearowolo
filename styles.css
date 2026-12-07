@@ -787,5 +787,48 @@ body.contact-page {
     text-align: left;
   }
 }
+.books-hero-inner {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  gap: 32px;
+  align-items: center !important;
+}
+
+.books-hero-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.contact-page .books-hero-right {
+  min-width: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.contact-page .books-hero-right .section-desc {
+  max-width: 620px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+  .books-hero-inner {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  .books-hero-left {
+    justify-content: flex-start;
+  }
+
+  .contact-page .books-hero-right {
+    text-align: left;
+    align-items: flex-start;
+  }
+}
 
 }
