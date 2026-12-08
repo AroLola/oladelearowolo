@@ -109,6 +109,42 @@
     </div>
   </section>
 
+ <style>
+  .photo-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    max-width: 100%;
+    scroll-behavior: smooth;
+  }
+  .photo-carousel img {
+    scroll-snap-align: center;
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain; /* Prevents top/bottom cropping */
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+</style>
+
+<div class="photo-carousel">
+  <img src="1.jpg" alt="Photo 1">
+  <img src="2.jpg" alt="Photo 2">
+  <img src="3.jpg" alt="Photo 3">
+   <img src="4.jpg" alt="Photo 4">
+  <img src="5.jpg" alt="Photo 5">
+  <img src="6.jpg" alt="Photo 6">
+   <img src="7.jpg" alt="Photo 7">
+  <img src="8.jpg" alt="Photo 8">
+  <img src="9.jpg" alt="Photo 9">
+   <img src="10.jpg" alt="Photo 10">
+  <img src="11.jpg" alt="Photo 11">
+  <img src="eduandemo.jpg" alt="Photo 12">
+ <img src="un_global.jpg" alt="Photo 13">
+</div>
+
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
