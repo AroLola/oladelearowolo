@@ -152,9 +152,13 @@ In response to the intersection of AI, education, and emotions, the book shows t
   },
   {
     title: "Charitable Giving in a World Facing MAny Distresses",
-    cover: "images/11.jpg",
-    description: `Coming Soon`,
-    //amazonUrl: "https://amazon.com"
+    cover: "images/11new.jpg",
+    description: `Finally, you can help in a world full of wars, disasters, hunger and climate problems without feeling lost or wasting your money on the wrong causes. This book shows you exactly how to pick charities that get real results with your gifts. You will learn simple steps to check if a group uses your money well and avoids waste.
+    
+You will also find ways to make your help last longer so the changes keep going even after your first gift. The pages walk you through how to spot groups that build skills and tools people can use for years. Along the way you gain the skill to sort through news about big needs and know which ones match what you can give. This saves you hours of searching and stops the worry that comes from too many choices. You will see how to help close to home and far away at the same time without spreading your money too thin. The ideas help you feel steady and sure each time you give.
+
+This book gives clear ways to check if your support is working so you can adjust and keep getting good outcomes. You will learn how to avoid groups that might make problems bigger by mistake. With these tools you can turn your limited time and money into steady help that adds up. You will walk away ready to act with confidence and see the good your choices create.`,
+    amazonUrl: "https://www.amazon.com/dp/B0HVBKH54Z?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.9BWlUdU6up6EN3vPjpmsuPFAenSF-v6zmq8qkgAzonQkucOZ4dE0yL28B6GFi8jqFhjoVB-n57tu-f0bgz6uVjcalsT_yUEDfNDgmnThv6nfJn0o9TfUA2_zgL9Tx0bTK79IouJxji6QDq3mdt5siRXlydlu31cbcmFDquEhHpML8w-rvl1ZUOaoyqCp8wnX.FZFfsp4y9Q_DUZTkGIUIk7-AxTRgtDXcf2lcpNIN-q8&dib_tag=AUTHOR"
   }
 ];
 
