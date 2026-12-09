@@ -137,6 +137,27 @@
           <textarea id="message-body" name="entry.680129631" rows="8" required placeholder="Write your message here..."></textarea>
         </div>
 
+                 <!-- captcha -->
+
+              <div class="form-row">
+          <label for="captcha-input">Security Check</label>
+          <div class="captcha-group">
+            <div class="captcha-display-box">
+              <span id="captcha-code" class="captcha-code" aria-live="polite"></span>
+              <button type="button" id="refresh-captcha" class="captcha-refresh" title="Get a new code" aria-label="Refresh security code">
+                ↻
+              </button>
+            </div>
+            <input
+              type="text"
+              id="captcha-input"
+              required
+              autocomplete="off"
+              placeholder="Enter code"
+            />
+          </div>
+        </div>
+<!-- end captcha -->           
         <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
           Send Message
         </button>
@@ -160,18 +181,46 @@
     </div>
   </footer>
 
-   <script>
+  <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const contactForm = document.getElementById("contact-form");
     const formStatus = document.getElementById("form-status");
     const submitBtn = document.getElementById("submit-btn");
 
+    // CAPTCHA Elements & Generator
+    const captchaCodeEl = document.getElementById("captcha-code");
+    const refreshCaptchaBtn = document.getElementById("refresh-captcha");
+    const captchaInput = document.getElementById("captcha-input");
+    let currentCaptcha = "";
+
+    function generateCaptcha() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      currentCaptcha = Array.from({ length: 5 }, () =>
+        chars[Math.floor(Math.random() * chars.length)]
+      ).join("");
+      captchaCodeEl.textContent = currentCaptcha;
+      captchaInput.value = "";
+    }
+
+    refreshCaptchaBtn.addEventListener("click", generateCaptcha);
+    generateCaptcha();
+
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      formStatus.textContent = "";
+
+      // Verify CAPTCHA first
+      if (captchaInput.value.trim().toUpperCase() !== currentCaptcha) {
+        formStatus.textContent = "Incorrect security code. Please try again.";
+        formStatus.className = "form-status error";
+        generateCaptcha();
+        captchaInput.focus();
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
-      formStatus.textContent = "";
 
       const urlEncodedData = new URLSearchParams(new FormData(contactForm));
 
@@ -188,6 +237,7 @@
         formStatus.textContent = "Thank you — your message has been sent to the author.";
         formStatus.className = "form-status success";
         contactForm.reset();
+        generateCaptcha();
       } catch (error) {
         formStatus.textContent = "Network error. Please try again.";
         formStatus.className = "form-status error";
@@ -197,6 +247,7 @@
       }
     });
   </script>
+
 
 
 </body>
