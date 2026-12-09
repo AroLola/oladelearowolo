@@ -206,11 +206,34 @@
     refreshCaptchaBtn.addEventListener("click", generateCaptcha);
     generateCaptcha();
 
+    // Spam & Disposable Domain Filter
+    const blockedDomains = [
+      "merepost.com",
+      "mailinator.com",
+      "10minutemail.com",
+      "guerrillamail.com",
+      "tempmail.com",
+      "trashmail.com",
+      "yopmail.com"
+    ];
+    const urlPattern = /(https?:\/\/|www\.|\.[a-z]{2,}\/|myxa\.cc)/i;
+
+    function getSpamError(name, email, subject) {
+      const emailDomain = email.split("@")[1]?.toLowerCase() || "";
+      if (blockedDomains.includes(emailDomain)) {
+        return "Please use a permanent, non-disposable email address.";
+      }
+      if (urlPattern.test(name) || urlPattern.test(subject)) {
+        return "Links are not permitted in the Name or Subject fields.";
+      }
+      return null;
+    }
+
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       formStatus.textContent = "";
 
-      // Verify CAPTCHA first
+      // 1. Verify CAPTCHA
       if (captchaInput.value.trim().toUpperCase() !== currentCaptcha) {
         formStatus.textContent = "Incorrect security code. Please try again.";
         formStatus.className = "form-status error";
@@ -219,6 +242,19 @@
         return;
       }
 
+      // 2. Check for disposable domains and URLs in Name/Subject
+      const nameVal = document.getElementById("sender-name").value.trim();
+      const emailVal = document.getElementById("sender-email").value.trim();
+      const subjectVal = document.getElementById("message-subject").value.trim();
+
+      const spamError = getSpamError(nameVal, emailVal, subjectVal);
+      if (spamError) {
+        formStatus.textContent = spamError;
+        formStatus.className = "form-status error";
+        return;
+      }
+
+      // 3. Submit to Google Forms
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
 
@@ -234,7 +270,8 @@
           body: urlEncodedData.toString()
         });
 
-        formStatus.textContent = "Thank you — your message has been sent to the author.";
+        formStatus.textContent =
+          "Almost done! Please check your email and click the confirmation link to send your message.";
         formStatus.className = "form-status success";
         contactForm.reset();
         generateCaptcha();
@@ -247,6 +284,7 @@
       }
     });
   </script>
+
 
 
 
