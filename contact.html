@@ -206,7 +206,7 @@
     refreshCaptchaBtn.addEventListener("click", generateCaptcha);
     generateCaptcha();
 
-       // Spam & Disposable Domain Filter
+    // Spam & Link Blocker
     const blockedDomains = [
       "merepost.com",
       "mailinator.com",
@@ -216,28 +216,30 @@
       "trashmail.com",
       "yopmail.com"
     ];
-     // Blocks http://, https://, www., AND any bare domain like link.com, site.org, myxa.cc
-    const urlPattern = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|org|net|edu|gov|io|co|cc|ru|xyz|top|click|link|info|biz|me|uk|ca|de|us)\b)/i;
 
-    function getSpamError(name, email, subject, message) {
-      const emailDomain = email.split("@")[1]?.toLowerCase() || "";
+    // Catches http://, https://, www., AND bare domains like test.com, link.com, myxa.cc
+    const urlPattern = /(https?:\/\/|www\.|[a-z0-9-]+\.(com|org|net|edu|gov|io|co|cc|ru|xyz|top|click|link|info|biz|me|uk|ca|de|us)\b)/i;
+
+    function checkFormForSpam(name, email, subject, message) {
+      const parts = email.split("@");
+      const emailUser = parts[0] || "";
+      const emailDomain = (parts[1] || "").toLowerCase();
+
       if (blockedDomains.includes(emailDomain)) {
         return "Please use a permanent, non-disposable email address.";
       }
-      // Strip the legitimate @domain from the email field before checking for extra links
-      const emailLocalPart = email.split("@")[0] || "";
+
       if (
         urlPattern.test(name) ||
-        urlPattern.test(emailLocalPart) ||
+        urlPattern.test(emailUser) ||
         urlPattern.test(subject) ||
         urlPattern.test(message)
       ) {
-        return "Links and website addresses (like link.com) are not permitted in this form.";
+        return "Links and website addresses (such as test.com) are not permitted in any field.";
       }
+
       return null;
     }
-
-
 
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -252,25 +254,25 @@
         return;
       }
 
-      // 2. Check for disposable domains and URLs in ALL fields
-      const nameVal = document.getElementById("sender-name").value.trim();
-      const emailVal = document.getElementById("sender-email").value.trim();
-      const subjectVal = document.getElementById("message-subject").value.trim();
-      const messageVal = document.getElementById("message-body").value.trim();
+      // 2. Read values directly by Google Form entry names and block links/spam
+      const formData = new FormData(contactForm);
+      const nameVal = (formData.get("entry.1284323849") || "").toString().trim();
+      const emailVal = (formData.get("entry.1459159304") || "").toString().trim();
+      const subjectVal = (formData.get("entry.2003552076") || "").toString().trim();
+      const messageVal = (formData.get("entry.680129631") || "").toString().trim();
 
-      const spamError = getSpamError(nameVal, emailVal, subjectVal, messageVal);
+      const spamError = checkFormForSpam(nameVal, emailVal, subjectVal, messageVal);
       if (spamError) {
         formStatus.textContent = spamError;
         formStatus.className = "form-status error";
         return;
       }
 
-
       // 3. Submit to Google Forms
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
 
-      const urlEncodedData = new URLSearchParams(new FormData(contactForm));
+      const urlEncodedData = new URLSearchParams(formData);
 
       try {
         await fetch(contactForm.action, {
@@ -296,9 +298,6 @@
       }
     });
   </script>
-
-
-
 
 </body>
 </html>
